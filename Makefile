@@ -1,0 +1,16 @@
+.PHONY: build test vet lint clean
+
+build:
+	go build ./...
+
+test:
+	go test -v -race ./...
+
+vet:
+	go vet ./...
+
+lint:
+	golangci-lint run ./...
+
+clean:
+	go clean ./...
